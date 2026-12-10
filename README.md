@@ -18,11 +18,10 @@ A full-stack Employee Management System with JWT-based login authentication and 
 8. [Prerequisites](#8-prerequisites)
 9. [Installation and setup](#9-installation-and-setup)
 10. [SQLite database migration](#10-sqlite-database-migration)
-11. [Testing the API with Postman](#11-testing-the-api-with-postman)
-12. [Application screenshots](#12-application-screenshots)
-13. [Design decisions](#13-design-decisions)
-14. [Known limitations and future improvements](#14-known-limitations-and-future-improvements)
-15. [Troubleshooting](#15-troubleshooting)
+11. [Application screenshots](#11-application-screenshots)
+12. [Design decisions](#12-design-decisions)
+13. [Known limitations and future improvements](#13-known-limitations-and-future-improvements)
+14. [Troubleshooting](#14-troubleshooting)
 
 ---
 
@@ -504,41 +503,7 @@ For a new installation, the current schema creates the constraints when the Empl
 
 ---
 
-## 11. Testing the API with Postman
-
-Import this collection into Postman:
-
-```text
-postman/EmployeeManagementSystem.postman_collection.json
-```
-
-The collection includes requests for:
-
-1. Login.
-2. Get all employees.
-3. Add employee.
-4. Get employee by ID.
-5. Update employee.
-6. Soft-delete employee.
-7. Get employee by ID after deletion (expected `404`).
-
-The login request stores the returned JWT in a collection variable. Other employee requests reuse that token. The Add Employee request stores the newly created employee ID for subsequent requests.
-
-Recommended manual checks:
-
-- Login with valid credentials and confirm a `200` response.
-- Login with incorrect credentials and confirm a `401` response with an error message.
-- Call an employee endpoint without a token and confirm a `401` response.
-- Add an employee with valid data and confirm a `201` response.
-- Try invalid email, mobile number, date, and negative salary values; confirm the backend returns `400`.
-- Update an existing employee and verify the same employee ID remains.
-- Delete an employee and confirm it disappears from the active list.
-- Request the deleted employee by ID and confirm a `404` response.
-- Try a non-numeric employee ID and confirm a `400` response.
-
----
-
-## 12. Application screenshots
+## 11. Application screenshots
 
 ### Login page
 
@@ -570,7 +535,7 @@ Recommended manual checks:
 
 ---
 
-## 13. Design decisions
+## 12. Design decisions
 
 ### Why use JWT?
 
@@ -594,7 +559,7 @@ SQLite is file-based and convenient for a self-contained local demonstration. Th
 
 ---
 
-## 14. Known limitations and future improvements
+## 13. Known limitations and future improvements
 
 This is a demonstration project, not a production-ready HR platform. Possible next improvements include:
 
@@ -610,7 +575,7 @@ This is a demonstration project, not a production-ready HR platform. Possible ne
 
 ---
 
-## 15. Troubleshooting
+## 14. Troubleshooting
 
 ### `JWT_SECRET must be configured with at least 32 bytes`
 
